@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Book{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h2>{{ action }} Book</h2>
+    <form method="POST">
+        <label>Title</label>
+        <input type="text" name="title" value="{{ book.title if book else '' }}" required>
+
+        <label>Author</label>
+        <input type="text" name="author" value="{{ book.author if book else '' }}" required>
+
+        <label>Category</label>
+        <input type="text" name="category" value="{{ book.category if book else '' }}">
+
+        <label>Total Copies</label>
+        <input type="number" name="total_copies" min="0" value="{{ book.total_copies if book else 1 }}" required>
+
+        <button type="submit" class="btn-primary">{{ action }} Book</button>
+    </form>
+    <a href="{{ url_for('catalog') }}" class="back-link"> &larr; Back to catalog</a>
+</div>
+{% endblock %}

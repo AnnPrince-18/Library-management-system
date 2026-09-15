@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+
+<h2>Welcome, {{ member.name }}</h2>
+
+<div class="stats-row">
+    <div class="stat-card">
+        <span class="stat-number">{{ records|length }}</span>
+        <span class="stat-label">Total Borrowed</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ records|selectattr('return_date', 'none')|list|length }}</span>
+        <span class="stat-label">Currently Held</span>
+    </div>
+    <div class="stat-card {{ 'stat-danger' if total_fine > 0 }}">
+        <span class="stat-number">Rs. {{ total_fine }}</span>
+        <span class="stat-label">Outstanding Fine</span>
+    </div>
+</div>
+
+<h3>My Borrowed Books</h3>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Fine</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.title }}</td>
+            <td>{{ r.author }}</td>
+            <td>{{ r.issue_date }}</td>
+            <td>{{ r.due_date }}</td>
+            <td>
+                {% if r.return_date %}
+                    <span class="badge badge-success">Returned {{ r.return_date }}</span>
+                {% elif r.overdue %}
+                    <span class="badge badge-danger">Overdue</span>
+                {% else %}
+                    <span class="badge badge-info">Borrowed</span>
+                {% endif %}
+            </td>
+            <td>{% if r.current_fine > 0 %}Rs. {{ r.current_fine }}{% else %}-{% endif %}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="empty-row">You haven't borrowed any books yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

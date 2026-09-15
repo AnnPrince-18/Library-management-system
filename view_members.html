@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Members{% endblock %}
+{% block content %}
+
+<h2>Registered Members</h2>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for uname, m in members.items() %}
+        <tr>
+            <td>{{ uname }}</td>
+            <td>{{ m.name }}</td>
+            <td>{{ m.email }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="empty-row">No members registered yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

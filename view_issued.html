@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Issued Books{% endblock %}
+{% block content %}
+
+<h2>Issued Books</h2>
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Member</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Fine</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.title }}</td>
+            <td>{{ r.member_name }}</td>
+            <td>{{ r.issue_date }}</td>
+            <td>{{ r.due_date }}</td>
+            <td>
+                {% if r.return_date %}
+                    <span class="badge badge-success">Returned {{ r.return_date }}</span>
+                {% elif r.overdue %}
+                    <span class="badge badge-danger">Overdue</span>
+                {% else %}
+                    <span class="badge badge-info">Issued</span>
+                {% endif %}
+            </td>
+            <td>{% if r.fine > 0 %}Rs. {{ r.fine }}{% else %}-{% endif %}</td>
+            <td>
+                {% if not r.return_date %}
+                    <a href="{{ url_for('return_book', record_id=r.record_id) }}"
+                       class="link-edit" onclick="return confirm('Mark this book as returned?');">Mark Returned</a>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="empty-row">No books issued yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

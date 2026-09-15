@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+
+<h2>Admin Dashboard</h2>
+
+<div class="stats-row">
+    <div class="stat-card">
+        <span class="stat-number">{{ total_books }}</span>
+        <span class="stat-label">Total Books</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ total_members }}</span>
+        <span class="stat-label">Total Members</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-number">{{ issued_count }}</span>
+        <span class="stat-label">Books Issued</span>
+    </div>
+    <div class="stat-card {{ 'stat-danger' if overdue_count > 0 }}">
+        <span class="stat-number">{{ overdue_count }}</span>
+        <span class="stat-label">Overdue</span>
+    </div>
+</div>
+
+<div class="quick-links">
+    <a href="{{ url_for('add_book') }}" class="btn-primary">+ Add New Book</a>
+    <a href="{{ url_for('issue_book') }}" class="btn-primary">📖 Issue a Book</a>
+    <a href="{{ url_for('view_issued') }}" class="btn-secondary">View Issued Books</a>
+    <a href="{{ url_for('view_members') }}" class="btn-secondary">View Members</a>
+    <a href="{{ url_for('catalog') }}" class="btn-secondary">View Catalog</a>
+</div>
+
+{% endblock %}

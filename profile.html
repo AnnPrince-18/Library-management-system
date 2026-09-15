@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h2>My Profile</h2>
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" value="{{ username }}" disabled>
+
+        <label>Full Name</label>
+        <input type="text" name="name" value="{{ member.name }}">
+
+        <label>Email</label>
+        <input type="email" name="email" value="{{ member.email }}">
+
+        <label>New Password (leave blank to keep current)</label>
+        <input type="password" name="password" placeholder="••••••••">
+
+        <button type="submit" class="btn-primary">Update Profile</button>
+    </form>
+</div>
+{% endblock %}

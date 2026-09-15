@@ -1,0 +1,433 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --paper:      #FFF8F0;
+    --paper-deep: #F3E5D0;
+    --ink:        #2F2925;
+    --ink-soft:   #776D66;
+    --spine:      #7A3E2F;
+    --spine-dark: #4A251D;
+    --gold:       #C47A44;
+    --gold-soft:  #F4D8C2;
+    --rule:       #E4D4C5;
+    --brick:      #B94A48;
+    --brick-soft: #F8E1DF;
+    --sage:       #367A68;
+    --sage-soft:  #DDEFE9;
+}
+
+/* ---------------- GLOBAL ---------------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    color: var(--spine-dark);
+    margin: 0 0 8px;
+}
+
+/* ---------------- NAVBAR ---------------- */
+
+.navbar {
+    background: #4A251D;
+    color: #FFFFFF;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 3px solid var(--gold);
+}
+
+.nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #F7E8DC;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-links a:hover {
+    color: #E8B88D;
+    border-color: #E8B88D;
+}
+
+.nav-user {
+    color: #E8B88D;
+    font-size: 0.88rem;
+    font-style: italic;
+}
+
+.btn-logout {
+    background: transparent;
+    padding: 6px 16px;
+    border-radius: 6px;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255,255,255,0.35);
+}
+
+.btn-logout:hover {
+    border-color: var(--gold);
+    background: rgba(196,122,68,0.18);
+}
+
+/* ---------------- FLASH ---------------- */
+
+.flash-container {
+    max-width: 920px;
+    margin: 18px auto 0;
+    padding: 0 24px;
+}
+
+.flash {
+    padding: 13px 18px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 0.92rem;
+    border-left: 4px solid transparent;
+}
+
+.flash-success {
+    background: var(--sage-soft);
+    color: var(--sage);
+    border-left-color: var(--sage);
+}
+
+.flash-error {
+    background: var(--brick-soft);
+    color: var(--brick);
+    border-left-color: var(--brick);
+}
+
+/* ---------------- LAYOUT ---------------- */
+
+.container {
+    max-width: 920px;
+    margin: 28px auto;
+    padding: 0 24px 50px;
+}
+
+.footer {
+    text-align: center;
+    padding: 22px;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--rule);
+    margin-top: 40px;
+}
+
+/* ---------------- FORMS ---------------- */
+
+.form-card {
+    background: #FFFFFF;
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 34px;
+    max-width: 440px;
+    margin: 36px auto;
+}
+
+.form-card h2 {
+    font-size: 1.5rem;
+}
+
+.form-card label {
+    display: block;
+    margin: 16px 0 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+}
+
+.form-card input,
+.form-card select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #D6C5B6;
+    border-radius: 7px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #FFFCF9;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(196,122,68,0.13);
+}
+
+.form-hint {
+    font-size: 0.85rem;
+    margin-top: 16px;
+    color: var(--ink-soft);
+}
+
+.form-hint a {
+    color: var(--spine);
+    font-weight: 600;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 0.88rem;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* ---------------- BUTTONS ---------------- */
+
+.btn-primary,
+.btn-secondary,
+.btn-clear {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 7px;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    margin-top: 18px;
+    font-family: inherit;
+    transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.btn-primary {
+    background: #7A3E2F;
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background: #4A251D;
+}
+
+.btn-secondary {
+    background: #F3E5D0;
+    color: var(--spine-dark);
+    border: 1px solid #D8C2AE;
+}
+
+.btn-secondary:hover {
+    background: #F4D8C2;
+    border-color: var(--gold);
+}
+
+.btn-clear {
+    background: none;
+    color: var(--brick);
+    text-decoration: underline;
+    margin-top: 0;
+    padding: 10px 0;
+}
+
+/* ---------------- PAGE HEADER ---------------- */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+/* ---------------- SEARCH ---------------- */
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.search-form input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1px solid #D6C5B6;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #FFFFFF;
+}
+
+.search-form input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(196,122,68,0.10);
+}
+
+/* ---------------- TABLE ---------------- */
+
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 14px;
+    background: #FFFFFF;
+    border: 1px solid var(--rule);
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #665B53;
+    background: #F3EADF;
+    border-bottom: 2px solid var(--gold);
+    font-weight: 600;
+}
+
+.data-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.92rem;
+}
+
+.data-table tr:hover td {
+    background: #FFF5EB;
+}
+
+.empty-row {
+    text-align: center;
+    color: var(--ink-soft);
+    padding: 26px;
+    font-style: italic;
+}
+
+.actions a {
+    margin-right: 12px;
+    font-size: 0.85rem;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.link-edit {
+    color: var(--spine);
+}
+
+.link-edit:hover {
+    color: var(--gold);
+    text-decoration: underline;
+}
+
+.link-delete {
+    color: var(--brick);
+}
+
+.link-delete:hover {
+    text-decoration: underline;
+}
+
+/* ---------------- BADGES ---------------- */
+
+.badge {
+    padding: 4px 11px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-success {
+    background: var(--sage-soft);
+    color: var(--sage);
+}
+
+.badge-danger {
+    background: var(--brick-soft);
+    color: var(--brick);
+}
+
+.badge-info {
+    background: var(--gold-soft);
+    color: #8A4F29;
+}
+
+/* ---------------- STAT / CATALOG CARD ---------------- */
+
+.stats-row {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 24px 0;
+}
+
+.stat-card {
+    background: #FFFFFF;
+    border: 1px solid var(--rule);
+    border-top: 4px solid var(--gold);
+    border-radius: 9px;
+    padding: 22px;
+    flex: 1;
+    min-width: 150px;
+    text-align: left;
+}
+
+.stat-card.stat-danger {
+    border-top-color: var(--brick);
+}
+
+.stat-number {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--spine-dark);
+    line-height: 1.1;
+}
+
+.stat-card.stat-danger .stat-number {
+    color: var(--brick);
+}
+
+.stat-label {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin-top: 4px;
+    display: block;
+}
+
+.quick-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Issue Book{% endblock %}
+{% block content %}
+<div class="form-card">
+    <h2>Issue a Book</h2>
+    <form method="POST">
+        <label>Select Member</label>
+        <select name="username" required>
+            <option value="" disabled selected>-- Choose a member --</option>
+            {% for uname, m in members.items() %}
+                <option value="{{ uname }}">{{ m.name }} ({{ uname }})</option>
+            {% endfor %}
+        </select>
+
+        <label>Select Book</label>
+        <select name="book_id" required>
+            <option value="" disabled selected>-- Choose a book --</option>
+            {% for book in books %}
+                <option value="{{ book.id }}">{{ book.title }} — {{ book.available_copies }} available</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn-primary">Issue Book (14-day loan)</button>
+    </form>
+    {% if not members %}
+        <p class="form-hint">No registered members yet.</p>
+    {% endif %}
+    <a href="{{ url_for('admin_dashboard') }}" class="back-link">&larr; Back to dashboard</a>
+</div>
+{% endblock %}
