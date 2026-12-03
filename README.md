@@ -32,11 +32,18 @@ Update these details according to your actual implementation.
 Library-Management-System/
 │
 ├── frontend/
+│   └── Frontend files
+│
 ├── backend/
+│   └── Backend files
+│
 ├── database/
+│   └── Database files
+│
 ├── assets/
-├── README.md
-└── ...
+│   └── Images and resources
+│
+└── README.md
 
 ## Installation and Setup
 
