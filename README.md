@@ -1,6 +1,6 @@
-📚 Library Management System
+#📚 Library Management System
 
-Overview
+##Overview
 
 The Library Management System is a software application designed to simplify and automate the day-to-day operations of a library.
 
@@ -8,7 +8,7 @@ It helps librarians efficiently manage books, maintain student/member records, a
 
 The main objective of this project is to reduce manual work, improve accuracy, and make library management faster and more organized.
 
-Features
+##Features
 
 - Book Management: Add, update, delete, and view book details.
 - Member Management: Maintain library member/student information.
@@ -18,7 +18,7 @@ Features
 - Availability Tracking: Check the availability of books.
 - Record Management: Maintain organized records of library transactions.
 
-Technologies Used
+##Technologies Used
 
 Update these details according to your actual implementation.
 
@@ -27,7 +27,7 @@ Update these details according to your actual implementation.
 - Database: [Your database]
 - Development Tools: Visual Studio Code, Git, GitHub
 
-Project Structure
+##Project Structure
 
 Library-Management-System/
 │
@@ -38,7 +38,7 @@ Library-Management-System/
 ├── README.md
 └── ...
 
-Installation and Setup
+##Installation and Setup
 
 Follow these steps to run the project locally.
 
@@ -64,7 +64,7 @@ Install the dependencies required by the project.
 
 Start the application using the appropriate command for your backend technology.
 
-Usage
+##Usage
 
 1. Launch the application.
 2. Access the library management system.
@@ -74,18 +74,18 @@ Usage
 6. Manage returned books.
 7. Search for books and check their availability.
 
-Future Enhancements
+##Future Enhancements
 
 - Online book reservation.
 - Email notifications for book return dates.
 - Dashboard for library statistics.
 - Improved reporting and analytics.
 
-Conclusion
+##Conclusion
 
 The Library Management System provides an organized approach to managing library activities. It reduces manual effort, improves record management, and makes book tracking more efficient.
 
-Author
+##Author
 
 Ann Mariya Prince
 
